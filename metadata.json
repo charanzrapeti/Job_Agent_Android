@@ -1,0 +1,6 @@
+{
+  "name": "JobPulse",
+  "description": "Personal job application portal with real-time filtered jobs, queue tracking, email updates, and Overleaf master document management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">JobPulse</string>
+    <string name="sign_in_title">Sign in to JobPulse</string>
+    <string name="sign_in_subtitle">Review filtered jobs, track your queue, and manage Overleaf templates in real time.</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="sign_in_footer_note">Syncs with your existing JobPulse account</string>
+</resources>

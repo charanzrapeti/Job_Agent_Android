@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "JobPulse user profile and linked agent status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "nextSerialNumber": { "type": "integer", "description": "Next job serial number." },
+        "sampleSeeded": { "type": "boolean", "description": "Whether starter sample data has been seeded." },
+        "agentConnected": { "type": "boolean", "description": "Whether the linked desktop/web agent is online." },
+        "agentLabel": { "type": "string", "description": "Human-readable label for the linked agent." },
+        "agentLastSeenAt": { "type": "string", "format": "date-time", "description": "Last heartbeat from linked agent (server timestamp)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update server timestamp." }
+      },
+      "required": ["ownerId", "createdAt", "updatedAt"]
+    },
+    "Job": {
+      "title": "Job",
+      "description": "Tracked job application synced with the JobPulse web app.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "serialNumber": { "type": "integer", "description": "Sequential human-readable job number." },
+        "title": { "type": "string", "description": "Role title." },
+        "company": { "type": "string", "description": "Employer name." },
+        "location": { "type": "string", "description": "Job location." },
+        "workMode": { "type": "string", "description": "Remote, Hybrid, or Onsite." },
+        "postedDate": { "type": "string", "description": "Date posted string." },
+        "description": { "type": "string", "description": "Full job description text." },
+        "aiModifications": { "type": "string", "description": "Read-only summary of AI tailoring changes." },
+        "humanInputs": { "type": "string", "description": "User-authored notes and revisions." },
+        "documents": { "type": "array", "description": "Attached tailored Overleaf documents ({id, category, title, overleafUrl, description})." },
+        "stage": { "type": "string", "enum": ["filtered", "queued"], "description": "Pipeline stage." },
+        "queueStatus": { "type": "string", "enum": ["pending", "working", "done"], "description": "Queue execution status." },
+        "createdByAgent": { "type": "boolean", "description": "True if created by the linked agent." },
+        "approvedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when approved to queue." },
+        "processedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when processed." },
+        "update": { "type": "object", "description": "Latest email/status update ({status, headline, summary, updatedAt, read})." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update server timestamp." }
+      },
+      "required": ["ownerId", "serialNumber", "title", "company", "stage", "queueStatus", "createdAt", "updatedAt"]
+    },
+    "MasterDocument": {
+      "title": "MasterDocument",
+      "description": "Reusable Overleaf master template (CV, Motivation Letter, Others).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "title": { "type": "string", "description": "Template title." },
+        "category": { "type": "string", "enum": ["cv", "motivation_letter", "others"], "description": "Document category." },
+        "overleafUrl": { "type": "string", "description": "URL to the Overleaf project." },
+        "description": { "type": "string", "description": "Notes describing this template." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update server timestamp." }
+      },
+      "required": ["ownerId", "title", "category", "overleafUrl", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Owner-scoped user profile and linked agent status."
+    },
+    "/users/{userId}/jobs/{jobId}": {
+      "schema": { "$ref": "Job" },
+      "description": "Owner-scoped job applications."
+    },
+    "/users/{userId}/masterDocuments/{docId}": {
+      "schema": { "$ref": "MasterDocument" },
+      "description": "Owner-scoped Overleaf master document templates."
+    }
+  }
+}
